@@ -22,6 +22,9 @@ def validate_entry(text):
     """Competition gate: the entry must be 1-280 characters."""
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("entry must be 1-280 chars, got %d" % len(text))
+    # No leading/trailing whitespace: a stray space would silently change the entry.
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     # A placard is one complete sentence that explains the object.
     if not text.endswith("."):
         raise ValueError("placard must end with a full stop")
@@ -45,7 +48,8 @@ def write_entry(text, path=OUTPUT_PATH):
 
 
 def main():
-    write_entry(ENTRY)
+    path = write_entry(ENTRY)
+    print("wrote %d chars to %s" % (len(ENTRY), path))
     return 0
 
 
